@@ -55,7 +55,7 @@ export const globalInit = async () => {
     //url: 'http://localhost:3001',
     //tpl: '{{url}}',
     remote: 'components-core',
-    defaultVersion: '0.6.15'
+    defaultVersion: '0.7.13'
   };
   remoteLoaderPreset({
     remotes: {
@@ -64,17 +64,17 @@ export const globalInit = async () => {
       'components-iconfont': {
         ...registry,
         remote: 'components-iconfont',
-        defaultVersion: '0.2.1'
+        defaultVersion: '0.3.2'
       },
       'components-admin': {
         ...registry,
         remote: 'components-admin',
-        defaultVersion: '1.1.117'
+        defaultVersion: '1.1.166'
       },
       'components-thirdparty': {
         ...registry,
         remote: 'components-thirdparty',
-        defaultVersion: '0.1.54'
+        defaultVersion: '0.1.72'
       },
       'components-app-manager':
         process.env.NODE_ENV === 'development'
