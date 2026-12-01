@@ -1,0 +1,1 @@
+{"version":3,"file":"static/css/3139.f27ff22a.chunk.css","mappings":"AAAA,2BACE,mBAGF,6BACE,cACA,eAGF,8BACE,gBACA","sources":["components/OpenApi/style.module.scss"],"sourcesContent":[".alert {\n  margin-bottom: 16px;\n}\n\n.loading {\n  display: block;\n  padding: 48px 0;\n}\n\n.open-api {\n  background: #fff;\n  border-radius: 8px;\n}\n"],"names":[],"sourceRoot":""}
