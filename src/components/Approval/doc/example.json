@@ -1,0 +1,28 @@
+{
+  "isFull": true,
+  "list": [
+    {
+      "title": "完整模块",
+      "description": "挂载审批中心：待办 / 流程设计 / 监控 / 交接 / 委托；需 ModalContextHolder",
+      "code": "./base.js",
+      "scope": [
+        {
+          "name": "_Approval",
+          "packageName": "@components/Approval"
+        },
+        {
+          "name": "_mockPreset",
+          "packageName": "@root/mockPreset"
+        },
+        {
+          "name": "remoteLoader",
+          "packageName": "@kne/remote-loader"
+        },
+        {
+          "name": "reactRouterDom",
+          "packageName": "react-router-dom"
+        }
+      ]
+    }
+  ]
+}

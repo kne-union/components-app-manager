@@ -1,6 +1,6 @@
 {
   "name": "@kne-components/components-app-manager",
-  "version": "0.1.12",
+  "version": "0.1.13",
   "description": "应用中心前端组件：应用管理后台与用户侧应用中心，配合 @kne/fastify-app-manager 使用.",
   "scripts": {
     "init": "husky",
@@ -101,6 +101,7 @@
     "@kne/form-info": "^0.1.35",
     "@kne/json-view": "^0.1.3",
     "@kne/pwa-document": "^0.1.0",
+    "@kne/react-approval-flow": "^0.1.0",
     "@kne/react-intl": "^0.1.15",
     "@kne/responsive-utils": "^0.1.16",
     "dayjs": "^1.11.20"

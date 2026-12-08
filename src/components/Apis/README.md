@@ -62,3 +62,21 @@ render(<BaseExample />);
 | 类型   | 说明                                                                                                                                               |
 | ------ | -------------------------------------------------------------------------------------------------------------------------------------------------- |
 | object | `routeList` / `routeDetail` / `routeCreate` / `routeSave` / `routeRemove`、`instance*`、`syncStatus` / `syncRetry` / `syncAbandon` / `syncTrigger` |
+
+#### getApprovalApis
+
+生成 `apis.approval` 接口配置，对接 `@kne/fastify-approval`。
+
+##### 参数说明
+
+| 参数           | 类型   | 必填 | 默认值             | 说明         |
+| -------------- | ------ | ---- | ------------------ | ------------ |
+| options.prefix | string | 否   | `/api/v1/approval` | 审批接口前缀 |
+
+##### 返回值
+
+| 类型   | 说明                                                                 |
+| ------ | -------------------------------------------------------------------- |
+| object | 待办/实例/任务/类型/流程/绑定/管理运维/委托/交接等 `{ url, method }` |
+
+附件无 `download-url`；前端用 `fileId` + `FileLink`。

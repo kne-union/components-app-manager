@@ -354,4 +354,81 @@ export const getGatewayApis = options => {
   };
 };
 
+/** 审批中心接口：对接 @kne/fastify-approval（无 attachment/download-url，附件用 fileId + FileLink） */
+export const getApprovalApis = options => {
+  const { prefix } = Object.assign({}, { prefix: '/api/v1/approval' }, options);
+  const get = path => ({ url: `${prefix}${path}`, method: 'GET', paramsType: 'params' });
+  const post = path => ({ url: `${prefix}${path}`, method: 'POST' });
+
+  return {
+    todoList: get('/todo/list'),
+    doneList: get('/done/list'),
+    mineList: get('/mine/list'),
+    ccList: get('/cc/list'),
+    instanceDetail: get('/instance/detail'),
+    instanceChildren: get('/instance/children'),
+    instanceSubprocessDetail: get('/instance/subprocess/detail'),
+    instanceSubmit: post('/instance/submit'),
+    instanceResubmit: post('/instance/resubmit'),
+    instanceCancel: post('/instance/cancel'),
+    instanceUrge: post('/instance/urge'),
+    instanceSupplement: post('/instance/supplement'),
+    contextLog: get('/instance/context-log'),
+    attachmentList: get('/attachment/list'),
+    taskApprove: post('/task/approve'),
+    taskReject: post('/task/reject'),
+    taskTransfer: post('/task/transfer'),
+    taskAddSign: post('/task/add-sign'),
+    taskCancelAddSign: post('/task/cancel-add-sign'),
+    taskReturn: post('/task/return'),
+    taskSaveDraft: post('/task/save-draft'),
+    taskComment: post('/task/comment'),
+    taskEditFields: post('/task/edit-fields'),
+    taskClaim: post('/task/claim'),
+    taskUnclaim: post('/task/unclaim'),
+    taskBatchApprove: post('/task/batch-approve'),
+    delegationCreate: post('/delegation/create'),
+    delegationUpdate: post('/delegation/update'),
+    delegationRemove: post('/delegation/remove'),
+    delegationList: get('/delegation/list'),
+    typeList: get('/type/list'),
+    typeDetail: get('/type/detail'),
+    typeRegister: post('/type/register'),
+    typeTestExecute: post('/type/test-execute'),
+    flowDefinitions: get('/flow/definitions'),
+    flowVersions: get('/flow/versions'),
+    flowCreate: post('/flow/create'),
+    flowSaveDraft: post('/flow/save-draft'),
+    flowValidate: post('/flow/validate'),
+    flowPublish: post('/flow/publish'),
+    flowDisable: post('/flow/disable'),
+    flowClone: post('/flow/clone'),
+    flowDefinitionRemove: post('/flow/definition/remove'),
+    bindingList: get('/binding/list'),
+    bindingDefault: post('/binding/default'),
+    bindingRule: post('/binding/rule'),
+    bindingReorder: post('/binding/reorder'),
+    bindingRemove: post('/binding/remove'),
+    adminInstanceList: get('/admin/instance/list'),
+    adminInstanceForce: post('/admin/instance/force'),
+    adminInstanceReassign: post('/admin/instance/reassign'),
+    adminInstanceMarkComplete: post('/admin/instance/mark-complete'),
+    adminInstanceRetry: post('/admin/instance/retry'),
+    adminInstanceSuspend: post('/admin/instance/suspend'),
+    adminInstanceResume: post('/admin/instance/resume'),
+    adminInstanceJump: post('/admin/instance/jump'),
+    adminInstanceWake: post('/admin/instance/wake'),
+    adminInstanceMigrate: post('/admin/instance/migrate'),
+    reportInstanceStats: get('/admin/report/instance-stats'),
+    reportNodeStats: get('/admin/report/node-stats'),
+    subprocessList: get('/admin/subprocess/list'),
+    subprocessIntervene: post('/admin/subprocess/intervene'),
+    directorySearch: get('/directory/search'),
+    designerCapabilities: get('/designer/capabilities'),
+    handoverResign: post('/handover/resign'),
+    handoverReferencing: get('/handover/referencing'),
+    handoverBatchTransfer: post('/handover/batch-transfer')
+  };
+};
+
 export default getApis;
