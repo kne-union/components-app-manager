@@ -9,7 +9,7 @@ const FormInner = createWithRemoteLoader({
     const [FormInfo, GroupFolderField, usePreset] = remoteModules;
     const { apis } = usePreset();
     const { TableList } = FormInfo;
-    const { Input, TextArea, Avatar, Switch } = FormInfo.fields;
+    const { Input, TextArea, Avatar, Switch, Select } = FormInfo.fields;
     const { formatMessage } = useIntl();
 
     return (
@@ -49,6 +49,18 @@ const FormInner = createWithRemoteLoader({
           block
         />
         <Switch name="isPublic" label={formatMessage({ id: 'common.isPublic' })} defaultValue={true} />
+        <Select
+          name="defaultDisplayMode"
+          label={formatMessage({ id: 'appManager.form.defaultDisplayMode' })}
+          tips={formatMessage({ id: 'appManager.form.defaultDisplayModeTips' })}
+          rule="REQ"
+          defaultValue="center"
+          options={[
+            { label: formatMessage({ id: 'appDisplay.mode.center' }), value: 'center' },
+            { label: formatMessage({ id: 'appDisplay.mode.menu' }), value: 'menu' }
+          ]}
+          block
+        />
         <Input
           name="homePath"
           label={formatMessage({ id: 'appManager.form.homePath' })}

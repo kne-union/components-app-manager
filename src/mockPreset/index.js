@@ -23,7 +23,8 @@ const appStore = [
     currentVersionId: 'v-hr-3',
     category: 'recruit',
     isPublic: true,
-    options: { category: 'recruit' },
+    defaultDisplayMode: 'menu',
+    options: { category: 'recruit', defaultDisplayMode: 'menu' },
     env: { ORIGIN: 'https://jobs.example.com', SMTP_PASSWORD: '********' },
     secretEnvKeys: ['SMTP_PASSWORD'],
     passthroughEnvKeys: [],
@@ -157,7 +158,15 @@ const menuDeclarations = {
   }
 };
 
-const displayModes = { 'hr-portal': 'menu' };
+/** 租户显式覆盖；未设置时走应用 defaultDisplayMode，再回落 center */
+const tenantDisplayModes = {};
+const effectiveDisplayMode = app => {
+  const menuCount = menuDeclarations[app.name]?.menus.length || 0;
+  if (!menuCount) {
+    return 'center';
+  }
+  return tenantDisplayModes[app.name] || app.defaultDisplayMode || 'center';
+};
 
 const delay = (result, ms = 400) => new Promise(resolve => setTimeout(() => resolve(result), ms));
 
@@ -202,7 +211,7 @@ const apis = merge(
           delay(
             page(
               appStore
-                .filter(item => item.status === 'running' && menuDeclarations[item.name] && displayModes[item.name] === 'menu')
+                .filter(item => item.status === 'running' && menuDeclarations[item.name] && effectiveDisplayMode(item) === 'menu')
                 .map(item => ({
                   name: item.name,
                   label: item.label,
@@ -243,8 +252,9 @@ const apis = merge(
                     kind: 'managed',
                     supportsMenu: menuCount > 0,
                     menuCount,
-                    displayMode: menuCount > 0 ? displayModes[item.name] || 'center' : 'center',
-                    configured: item.name in displayModes,
+                    displayMode: effectiveDisplayMode(item),
+                    configured: item.name in tenantDisplayModes,
+                    defaultDisplayMode: item.defaultDisplayMode || null,
                     menuStatus: menuCount > 0 ? 'ok' : 'none',
                     menuError: null
                   };
@@ -260,6 +270,7 @@ const apis = merge(
                 menuCount: 0,
                 displayMode: 'center',
                 configured: false,
+                defaultDisplayMode: null,
                 menuStatus: 'none',
                 menuError: null
               }
@@ -269,12 +280,19 @@ const apis = merge(
       centerDisplaySettingsSave: {
         loader: ({ data }) => {
           if (data.displayMode !== undefined) {
-            displayModes[data.name] = data.displayMode;
+            tenantDisplayModes[data.name] = data.displayMode;
           }
           if (data.labelI18n !== undefined) {
             tenantLabels[data.name] = Object.fromEntries(Object.entries(data.labelI18n).filter(([, value]) => String(value).trim()));
           }
-          return delay({ name: data.name, displayMode: displayModes[data.name] || null, labelI18n: tenantLabels[data.name] || {} }, 200);
+          return delay(
+            {
+              name: data.name,
+              displayMode: tenantDisplayModes[data.name] || null,
+              labelI18n: tenantLabels[data.name] || {}
+            },
+            200
+          );
         }
       },
       centerPublicList: {
