@@ -1,9 +1,10 @@
 import { message } from 'antd';
 import merge from 'lodash/merge';
-import { getApis } from '@components/Apis';
+import { getApis, getGatewayApis } from '@components/Apis';
 import createOpenApiMock from './openApi';
 import createDataOpsMock from './dataOps';
 import createPlatformLinkMock from './platformLink';
+import createGatewayMock from './gateway';
 
 const now = Date.now();
 const minutesAgo = minutes => new Date(now - minutes * 60 * 1000).toISOString();
@@ -172,7 +173,7 @@ const delay = (result, ms = 400) => new Promise(resolve => setTimeout(() => reso
 
 const apis = merge(
   {},
-  { appManager: getApis() },
+  { appManager: getApis(), gateway: getGatewayApis() },
   {
     appManager: {
       group: {
@@ -385,6 +386,7 @@ const apis = merge(
 );
 
 const platformLinkMock = createPlatformLinkMock({ delay });
+const gatewayMock = createGatewayMock({ delay });
 
 const ajax = async ({ loader, ...props }) => {
   if (loader) {
@@ -396,6 +398,13 @@ const ajax = async ({ loader, ...props }) => {
       return { data: { code: linkData.code, msg: linkData.msg, data: linkData.data } };
     }
     return { data: { code: 0, data: linkData } };
+  }
+  const gatewayData = await gatewayMock.handleAjax(props);
+  if (gatewayData) {
+    if (gatewayData.__biz) {
+      return { data: { code: gatewayData.code, msg: gatewayData.msg, data: gatewayData.data } };
+    }
+    return { data: { code: 0, data: gatewayData } };
   }
   message.info('示例环境：已模拟提交');
   return { data: { code: 0, data: {} } };

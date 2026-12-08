@@ -22,6 +22,7 @@ npm run start
 | [DataOps](docs/DataOps.md) | 应用详情的「数据运维」内容：直接查看和维护应用自己的数据表。 可单独使用，也是 `Detail` / `Manager` 中对应 Tab 的内容。 - **数据浏览**：左侧表列表，右侧分页浏览行数据并支持筛选 -… |
 | [Detail](docs/Detail.md) | 应用详情页，组合了七个独立的 Tab 组件。可单独使用，也是 `Manager` 的详情路由内容。 - **页头操作**：编辑、上传版本、删除 - **运行控制**：启动 / 停止 / 重启，部署或恢复中显示当前步骤并自动轮询 -… |
 | [Env](docs/Env.md) | 应用详情的「环境变量」内容：读取当前版本的 `env.schema.json`，按声明逐项编辑环境变量。 可单独使用，也是 `Detail` / `Manager` 中对应 Tab 的内容。 - **按 schema… |
+| [Gateway](docs/Gateway.md) | 网关独立管理台：侧栏管理转发规则、服务实例与同步状态，对接 `@kne/fastify-gateway`。 - **转发规则**：五段式 `/route/*` CRUD，支持匹配条件、负载算法与插件配置 -… |
 | [List](docs/List.md) | 管理员视角的应用列表页，基于 `components-admin:BizUnit`。可单独使用，也是 `Manager` 的列表路由内容。 - **筛选与搜索**：按状态筛选、按名称关键字搜索 -… |
 | [Logs](docs/Logs.md) | 应用详情的「日志」内容：通过 SSE 实时查看应用进程输出。 可单独使用，也是 `Detail` / `Manager` 中对应 Tab 的内容。 - **实时推送**：开启 /… |
 | [Manager](docs/Manager.md) | 应用中心的管理后台页面，配合 `@kne/fastify-app-manager` 使用。管理员可以在一个页面内完成应用从创建到上线运维的全部操作。由 `List`（列表）与 `Detail`（详情）组合而成，详情内的七个 Tab… |

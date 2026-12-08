@@ -285,4 +285,73 @@ const getApis = options => {
   };
 };
 
+/** 网关管理接口：五段式 route/instance + REST sync（对接 @kne/fastify-gateway） */
+export const getGatewayApis = options => {
+  const { prefix } = Object.assign({}, { prefix: '/api/gateway' }, options);
+
+  return {
+    routeList: {
+      url: `${prefix}/route/list`,
+      method: 'GET',
+      paramsType: 'params'
+    },
+    routeDetail: {
+      url: `${prefix}/route/detail`,
+      method: 'GET',
+      paramsType: 'params'
+    },
+    routeCreate: {
+      url: `${prefix}/route/create`,
+      method: 'POST'
+    },
+    routeSave: {
+      url: `${prefix}/route/save`,
+      method: 'POST'
+    },
+    routeRemove: {
+      url: `${prefix}/route/remove`,
+      method: 'POST'
+    },
+    instanceList: {
+      url: `${prefix}/instance/list`,
+      method: 'GET',
+      paramsType: 'params'
+    },
+    instanceDetail: {
+      url: `${prefix}/instance/detail`,
+      method: 'GET',
+      paramsType: 'params'
+    },
+    instanceCreate: {
+      url: `${prefix}/instance/create`,
+      method: 'POST'
+    },
+    instanceSave: {
+      url: `${prefix}/instance/save`,
+      method: 'POST'
+    },
+    instanceRemove: {
+      url: `${prefix}/instance/remove`,
+      method: 'POST'
+    },
+    syncStatus: {
+      url: `${prefix}/sync-status`,
+      method: 'GET',
+      paramsType: 'params'
+    },
+    syncRetry: {
+      url: `${prefix}/sync-status/{id}/retry`,
+      method: 'POST'
+    },
+    syncAbandon: {
+      url: `${prefix}/sync-status/{id}/abandon`,
+      method: 'POST'
+    },
+    syncTrigger: {
+      url: `${prefix}/sync`,
+      method: 'POST'
+    }
+  };
+};
+
 export default getApis;

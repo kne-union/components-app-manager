@@ -1,0 +1,135 @@
+@use '~@kne/responsive-utils/scss' as resp;
+
+$text: #60646c;
+$muted: #80838d;
+$line: #e8e8ec;
+$soft: #f4f4f5;
+$ink: #1c2024;
+
+.muted {
+  color: $muted;
+}
+
+.mono {
+  font-family: 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+  font-size: 12px;
+}
+
+.tag-row {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.error-text {
+  color: #cf222e;
+  font-size: 12px;
+  max-width: 240px;
+  word-break: break-all;
+}
+
+.page-tip {
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: $soft;
+  color: $text;
+  font-size: 13px;
+}
+
+.plugins-panel {
+  margin-top: 8px;
+  padding: 16px;
+  border: 1px solid $line;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.plugins-panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.plugin-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.plugin-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 12px 14px;
+  border: 1px solid $line;
+  border-radius: 8px;
+  background: $soft;
+}
+
+.plugin-card-main {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.plugin-summary {
+  font-size: 12px;
+  color: $muted;
+  word-break: break-all;
+}
+
+.sync-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.metric-strip {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-bottom: 8px;
+  padding: 6px 12px;
+  border: 1px solid $line;
+  border-radius: 6px;
+  background: #fff;
+}
+
+.metric-card {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.metric-label {
+  font-size: 12px;
+  color: $muted;
+}
+
+.metric-value {
+  font-size: 14px;
+  font-weight: 600;
+  color: $ink;
+  font-variant-numeric: tabular-nums;
+}
+
+@include resp.mobile-container {
+  .metric-strip {
+    display: flex;
+    width: 100%;
+  }
+}

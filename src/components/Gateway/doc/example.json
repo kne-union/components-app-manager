@@ -1,0 +1,28 @@
+{
+  "isFull": true,
+  "list": [
+    {
+      "title": "完整模块",
+      "description": "挂载独立网关管理台：侧栏转发规则 / 服务实例 / 同步中心",
+      "code": "./base.js",
+      "scope": [
+        {
+          "name": "_Gateway",
+          "packageName": "@components/Gateway"
+        },
+        {
+          "name": "_mockPreset",
+          "packageName": "@root/mockPreset"
+        },
+        {
+          "name": "remoteLoader",
+          "packageName": "@kne/remote-loader"
+        },
+        {
+          "name": "reactRouterDom",
+          "packageName": "react-router-dom"
+        }
+      ]
+    }
+  ]
+}
