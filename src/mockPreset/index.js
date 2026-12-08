@@ -1,10 +1,11 @@
 import { message } from 'antd';
 import merge from 'lodash/merge';
-import { getApis, getGatewayApis } from '@components/Apis';
+import { getApis, getGatewayApis, getApprovalApis } from '@components/Apis';
 import createOpenApiMock from './openApi';
 import createDataOpsMock from './dataOps';
 import createPlatformLinkMock from './platformLink';
 import createGatewayMock from './gateway';
+import createApprovalMock from './approval';
 
 const now = Date.now();
 const minutesAgo = minutes => new Date(now - minutes * 60 * 1000).toISOString();
@@ -173,7 +174,7 @@ const delay = (result, ms = 400) => new Promise(resolve => setTimeout(() => reso
 
 const apis = merge(
   {},
-  { appManager: getApis(), gateway: getGatewayApis() },
+  { appManager: getApis(), gateway: getGatewayApis(), approval: getApprovalApis() },
   {
     appManager: {
       group: {
@@ -387,6 +388,7 @@ const apis = merge(
 
 const platformLinkMock = createPlatformLinkMock({ delay });
 const gatewayMock = createGatewayMock({ delay });
+const approvalMock = createApprovalMock({ delay });
 
 const ajax = async ({ loader, ...props }) => {
   if (loader) {
@@ -405,6 +407,10 @@ const ajax = async ({ loader, ...props }) => {
       return { data: { code: gatewayData.code, msg: gatewayData.msg, data: gatewayData.data } };
     }
     return { data: { code: 0, data: gatewayData } };
+  }
+  const approvalData = await approvalMock.handleAjax(props);
+  if (approvalData) {
+    return { data: { code: 0, data: approvalData } };
   }
   message.info('示例环境：已模拟提交');
   return { data: { code: 0, data: {} } };
