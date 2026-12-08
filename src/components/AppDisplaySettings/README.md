@@ -17,6 +17,7 @@
 
 - 租户设置：应用展示方式
 - 每个应用单选「应用中心」或「左菜单」；没有声明菜单的应用只能在应用中心展示（公告栏），切换后立即保存
+- 租户未单独设置时，生效值优先取应用创建/编辑时配置的默认展示方式，再回落插件默认
 - _AppDisplaySettings(@components/AppDisplaySettings),_mockPreset(@root/mockPreset),remoteLoader(@kne/remote-loader)
 
 ```jsx

@@ -22,7 +22,9 @@ const Save = createWithRemoteLoader({
             title: formatMessage({ id: 'appManager.save.modalTitle' }),
             size: 'small',
             formProps: {
-              data: Object.assign({}, data),
+              data: Object.assign({}, data, {
+                defaultDisplayMode: data.defaultDisplayMode === 'menu' ? 'menu' : 'center'
+              }),
               onSubmit: async formData => {
                 const { data: resData } = await ajax(
                   Object.assign({}, apis.appManager.save, {
@@ -33,6 +35,7 @@ const Save = createWithRemoteLoader({
                       icon: formData.icon,
                       category: formData.category || null,
                       isPublic: !!formData.isPublic,
+                      defaultDisplayMode: formData.defaultDisplayMode === 'menu' ? 'menu' : 'center',
                       homePath: formData.homePath || '/',
                       entries: (formData.entries || []).map(({ label, path, showInCenter }) => ({
                         label,

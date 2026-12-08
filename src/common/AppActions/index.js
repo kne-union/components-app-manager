@@ -1,6 +1,7 @@
 import { createWithRemoteLoader } from '@kne/remote-loader';
 import Save from './Save';
 import Remove from './Remove';
+import Sync from './Sync';
 import { Start, Stop, Restart } from './Lifecycle';
 import UploadVersion from './UploadVersion';
 import withLocale from '@common/withLocale';
@@ -12,13 +13,21 @@ export const getActionList =
     const actionProps = { data, onSuccess, ...rest };
     const status = data?.status;
     const linked = data?.kind === 'linked';
-    const list = [
-      {
+    const list = [];
+
+    if (linked) {
+      list.push({
         ...actionProps,
-        buttonComponent: Save,
-        children: formatMessage({ id: 'common.edit' })
-      }
-    ];
+        buttonComponent: Sync,
+        children: formatMessage({ id: 'appManager.actions.sync' })
+      });
+    }
+
+    list.push({
+      ...actionProps,
+      buttonComponent: Save,
+      children: formatMessage({ id: 'common.edit' })
+    });
 
     if (!linked) {
       list.push({
@@ -82,5 +91,5 @@ const Actions = createWithRemoteLoader({
 );
 
 export default Actions;
-export { Save, Remove, Start, Stop, Restart, UploadVersion };
+export { Save, Remove, Sync, Start, Stop, Restart, UploadVersion };
 export { default as Deploy } from './Deploy';
